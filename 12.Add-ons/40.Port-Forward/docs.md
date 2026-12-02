@@ -28,7 +28,8 @@ software on the device and your workstation.
   device.
   * [Accept](../../01.Get-started/01.Preparation/01.Prepare-a-Raspberry-Pi-device/docs.md#step-7-accept-the-device)
     the device on the Mender Server.
-* Install [mender-cli](../../13.Downloads/01.Workstation-tools/docs.md#mender-cli) on your workstation.
+* Install [mender-cli](../../13.Downloads/01.Workstation-tools/docs.md#mender-cli) on
+  your workstation and [set it up](../../11.Server-integration/01.Using-the-apis/docs.md#set-up-mender-cli).
   
 
 ## Port forwarding
