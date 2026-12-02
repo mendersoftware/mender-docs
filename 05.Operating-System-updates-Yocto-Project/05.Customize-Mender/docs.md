@@ -13,6 +13,22 @@ If you want to use pre-release versions of the Mender components, please have a 
 example](../03.Build-for-demo/docs.md#configuring-the-build).
 
 
+## Newer Go version
+
+Newer versions of `mender-artifact`, `mender-connect` and `mender-snapshot` can require a newer Go than the Yocto LTS release ships. The build then fails with a message saying which Go version it needs. The Yocto Project hosts a Go [mixin layer](https://docs.yoctoproject.org/ref-manual/release-process.html?target=_blank#long-term-support-releases) in [meta-lts-mixins](https://git.yoctoproject.org/meta-lts-mixins?target=_blank) which provides a newer Go, so it replaces the Go version for all recipes in the build. Clone it next to `meta-mender`:
+
+<!--AUTOVERSION: "-b %/go https://git.yoctoproject.org/meta-lts-mixins"/meta-mender-->
+```bash
+git clone -b wrynose/go https://git.yoctoproject.org/meta-lts-mixins
+```
+
+Then add it to your build layers:
+
+```bash
+bitbake-layers add-layer ../meta-lts-mixins
+```
+
+
 ## Configuring server address and port
 
 If the client should connect to a different address than the default of `https://docker.mender.io/`, then you should specify this variable in your `local.conf`:
