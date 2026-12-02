@@ -41,6 +41,19 @@ ERROR: Task (.../images/core-image-full-cmdline.bb:do_rootfs) failed with exit c
 PACKAGECONFIG:remove:pn-mender = "version-inventory-script"
 ```
 
+## Build fails with "needs Go >= X, but this build has Go Y"
+
+Yocto LTS releases only get patch updates of Go, while newer versions of `mender-artifact`, `mender-connect` and `mender-snapshot` can require a newer Go:
+
+<!--AUTOVERSION: "mender-connect-%-git-r0"/ignore "needs Go >= %"/ignore "has Go %"/ignore "(%/go branch)"/meta-mender-->
+```
+ERROR: mender-connect-master-git-r0 do_compile: mender-connect needs Go >= 1.27.4, but this build has Go 1.26.8. Add or update the meta-lts-mixins layer (wrynose/go branch): https://git.yoctoproject.org/meta-lts-mixins
+```
+
+### How to fix
+
+Add the Go mixin layer as described in [Newer Go version](../../05.Operating-System-updates-Yocto-Project/05.Customize-Mender/docs.md#newer-go-version), or update it if you already have it.
+
 <!--AUTOVERSION: "Mender Client version % have been released"/ignore-->
 ## Mender Client version 4.0.0 have been released but my build still uses the single-client 3.x series
 
