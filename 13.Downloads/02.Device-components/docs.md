@@ -1862,9 +1862,9 @@ Now, download the archive with the following command:
 
 <!--AUTOMATION: execute=HOSTED_MENDER_EMAIL="$HOSTED_MENDER_IO_USERNAME" -->
 <!--AUTOMATION: execute=HOSTED_MENDER_PASSWORD="$HOSTED_MENDER_IO_PASSWORD" -->
-<!--AUTOVERSION: "mender-delta-container-modules/yocto/%/delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
+<!--AUTOVERSION: "mender-delta-container-modules/yocto/%/delta-docker-compose-%.tar.xz"/mender-delta-container-modules-->
 ```bash
-wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/yocto/1.0.0/delta-docker-compose-1.0.0.tar.xz
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/yocto/1.0.1/delta-docker-compose-1.0.1.tar.xz
 ```
 [/ui-tab]
 [ui-tab title="enterprise"]
@@ -1878,27 +1878,27 @@ MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
 Now, download the archive with the following command:
 
 <!--AUTOMATION: ignore -->
-<!--AUTOVERSION: "mender-delta-container-modules/yocto/%/delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
+<!--AUTOVERSION: "mender-delta-container-modules/yocto/%/delta-docker-compose-%.tar.xz"/mender-delta-container-modules-->
 ```bash
-wget --auth-no-challenge --user "MENDER_ENTERPRISE_USER" --password "MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/yocto/1.0.0/delta-docker-compose-1.0.0.tar.xz
+wget --auth-no-challenge --user "MENDER_ENTERPRISE_USER" --password "MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/yocto/1.0.1/delta-docker-compose-1.0.1.tar.xz
 ```
 [/ui-tab]
 [/ui-tabs]
 
 
-<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
-The archive `delta-docker-compose-1.0.0.tar.xz` contains the binaries needed to generate and apply deltas.
+<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-container-modules-->
+The archive `delta-docker-compose-1.0.1.tar.xz` contains the binaries needed to generate and apply deltas.
 
-<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
-Unpack the `delta-docker-compose-1.0.0.tar.xz` in your home directory:
+<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-container-modules-->
+Unpack the `delta-docker-compose-1.0.1.tar.xz` in your home directory:
 
-<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-docker-compose-->
+<!--AUTOVERSION: "delta-docker-compose-%.tar.xz"/mender-delta-container-modules-->
 ```bash
-tar -xvf delta-docker-compose-1.0.0.tar.xz
+tar -xvf delta-docker-compose-1.0.1.tar.xz
 ```
 
-<!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-docker-compose-->
-Inside the newly created `delta-docker-compose-1.0.0` you should find two
+<!--AUTOVERSION: "delta-docker-compose-%"/mender-delta-container-modules-->
+Inside the newly created `delta-docker-compose-1.0.1` you should find two
 executable files:
 
 - `delta-docker-compose`, which is the Update Module used by the Mender Client
