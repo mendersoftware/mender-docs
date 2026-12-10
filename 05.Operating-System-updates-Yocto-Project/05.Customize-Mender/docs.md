@@ -312,6 +312,8 @@ https://downloads.customer.mender.io/content/hosted/mender-monitor/yocto/1.5.0/m
 and download the tarball to a known location on your local system using your hosted
 Mender username and password:
 
+!!! On hosted Mender, if you log in with Single Sign-On or a Google, GitHub, or Microsoft account, use a Personal Access Token instead of the email and password. See [Credentials for paid components](../../13.Downloads/02.Device-components/docs.md#credentials-for-paid-components).
+
 [ui-tabs position="top-left" active="0" theme="lite" ]
 [ui-tab title="hosted"]
 <!--AUTOVERSION: "/mender-monitor/yocto/%/"/monitor-client "/mender-monitor-%.tar.gz"/monitor-client -->
@@ -375,6 +377,8 @@ Download the Mender Gateway from
 https://downloads.customer.mender.io/content/hosted/mender-gateway/yocto/2.1.0/mender-gateway-2.1.0.tar.xz
 and download the tarball to a known location on your local system using your hosted
 Mender username and password:
+
+!!! On hosted Mender, if you log in with Single Sign-On or a Google, GitHub, or Microsoft account, use a Personal Access Token instead of the email and password. See [Credentials for paid components](../../13.Downloads/02.Device-components/docs.md#credentials-for-paid-components).
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
 [ui-tab title="hosted"]

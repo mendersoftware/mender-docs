@@ -174,3 +174,9 @@ This is the URL your IdP will redirect users back to after successful authentica
 Before users can use OpenID Connect to login to Mender, you must first create the users and assign appropriate roles. You can do this [through the UI](../../02.Overview/12.Role-based-access-control/docs.md) or via API request to the [/v1/useradm/users](https://docs.mender.io/api/#management-api-user-administration-and-authentication-create-user) endpoint.
 
 It's important that you ensure that the `email` of the users are the same as their `email` in your IdP and that the user has **no password configured** in Mender. This is because Mender matches the `email` from the id_token issued by your IdP with the `email` of Mender users in the Tenant to determine which user to authenticate.
+
+### Limitations
+
+JWT tokens issued to users logging in with OpenID Connect are valid for 24 hours only.
+
+These users don't have a Mender password, so they can't use email and password authentication for API calls or for downloading paid components. Use a [Personal Access Token](../01.Using-the-apis/docs.md#personal-access-tokens) instead. See [Credentials for paid components](../../13.Downloads/02.Device-components/docs.md#credentials-for-paid-components) for downloads.
