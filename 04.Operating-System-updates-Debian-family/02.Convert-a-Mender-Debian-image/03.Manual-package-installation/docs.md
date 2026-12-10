@@ -10,6 +10,13 @@ In some cases it might be necessary to manually install Debian packages. This is
 - Networks in regions with restricted internet access
 - Air-gapped or offline environments
 
+Another case in which manual installation of Debian packages is necessary is installation of packages not publicly available in Mender repositories, such as:
+
+- [mender-binary-delta](../../../13.Downloads/02.Device-components/docs.md#mender-binary-delta),
+- [mender-delta-docker-compose](../../../13.Downloads/02.Device-components/docs.md#mender-delta-docker-compose),
+- [mender-orchestrator](../../../13.Downloads/02.Device-components/docs.md#mender-orchestrator), and
+- [mender-gateway](../../../13.Downloads/02.Device-components/docs.md#mender-gateway).
+
 By default, `mender-convert` automatically downloads and installs Mender packages (such as `mender-auth`, and `mender-update`) from the `https://downloads.mender.io/repos/device-components/pool/main/m/` repository.
 If this repository is not accessible in your environment, you can disable the automatic installation and provide the packages manually.
 
