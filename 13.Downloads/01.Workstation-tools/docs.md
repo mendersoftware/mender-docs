@@ -210,3 +210,593 @@ Update the package index and install the docker-compose Artifact generator:
 sudo apt-get update
 sudo apt-get install mender-docker-compose-generator
 ```
+
+
+## mender-binary-delta-generator
+
+The `mender-binary-delta-generator` package provides an Artifact generator of
+the same name, used to create mender-binary-delta Artifacts. See
+[Create a Delta update Artifact](../../09.Artifact-creation/06.Create-a-Delta-update-Artifact/docs.md)
+for more information on how to use it.
+
+!!! Downloading `mender-binary-delta-generator` requires access to either hosted
+!!! Mender or *on-premise Mender Enterprise*.
+
+The `mender-binary-delta-generator` requires `mender-artifact` to create
+Artifacts so first [Set up the workstation-tools APT
+repository](#set-up-the-apt-repository).
+
+Then you can download the `mender-binary-delta-generator` package with the
+following steps:
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="hosted"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="Debian 13"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Debian 12"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Ubuntu 26.04"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Ubuntu 24.04"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="enterprise"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="Debian 13"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Debian 12"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Ubuntu 26.04"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[ui-tab title="Ubuntu 24.04"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="armhf"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_armhf.deb
+```
+[/ui-tab]
+[ui-tab title="arm64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_arm64.deb
+```
+[/ui-tab]
+[ui-tab title="amd64"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_amd64.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+
+[/ui-tabs]
+
+[/ui-tab]
+[/ui-tabs]
+
+Finally, run the following command to install the package with:
+
+<!--AUTOMATION: ignore -->
+```bash
+sudo apt install -y --fix-broken ./mender-binary-delta-generator*.deb
+```
+
+
+## mender-delta-docker-compose-generator
+
+The `mender-delta-docker-compose-generator` package provides the
+`gen_delta-docker-compose` Artifact generator, used to create
+delta-docker-compose Artifacts. See
+[Create a Delta docker-compose update Artifact](../../09.Artifact-creation/05.Create-a-docker-compose-update-Artifact/docs.md#create-a-delta-docker-compose-update-artifact)
+for more information on how to use it.
+
+!!! Downloading `mender-delta-docker-compose-generator` requires access to either hosted
+!!! Mender or *on-premise Mender Enterprise*.
+
+The `mender-delta-docker-compose-generator` requires `mender-artifact` to create
+Artifacts so first [Set up the workstation-tools APT
+repository](#set-up-the-apt-repository).
+
+Then you can download the `mender-delta-docker-compose-generator` package with the
+following steps:
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="hosted"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="Debian 13"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bdebian%2Btrixie_all.deb
+```
+
+[/ui-tab]
+
+[ui-tab title="Debian 12"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bdebian%2Bbookworm_all.deb
+```
+
+[/ui-tab]
+
+[ui-tab title="Ubuntu 26.04"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bubuntu%2Bresolute_all.deb
+```
+
+[/ui-tab]
+
+[ui-tab title="Ubuntu 24.04"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+HOSTED_MENDER_EMAIL=<your.email@example.com>
+HOSTED_MENDER_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bubuntu%2Bnoble_all.deb
+```
+[/ui-tab]
+[/ui-tabs]
+[/ui-tab]
+
+[ui-tab title="enterprise"]
+
+[ui-tabs position="top-left" active="0" theme="lite" ]
+[ui-tab title="Debian 13"]
+
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bdebian%2Btrixie_all.deb
+```
+
+[/ui-tab]
+
+[ui-tab title="Debian 12"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bdebian%2Bbookworm_all.deb
+```
+[/ui-tab]
+
+[ui-tab title="Ubuntu 26.04"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--Automation: ignore -->
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bubuntu%2Bresolute_all.deb
+```
+[/ui-tab]
+
+[ui-tab title="Ubuntu 24.04"]
+Set the following variables with your credentials:
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_ENTERPRISE_USER=<your.user>
+MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
+```
+And download it with:
+
+<!--AUTOMATION: ignore -->
+<!--AUTOVERSION: "/mender-delta-docker-compose-generator_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
+```bash
+wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose-generator_1.0.1-1%2Bubuntu%2Bnoble_all.deb
+```
+[/ui-tab]
+[/ui-tabs]
+
+[/ui-tab]
+[/ui-tabs]
+
+Finally, run the following command to install the package with:
+
+<!--AUTOMATION: ignore -->
+```bash
+sudo apt install -y --fix-broken ./mender-delta-docker-compose-generator*.deb
+```
