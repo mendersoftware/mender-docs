@@ -1355,11 +1355,12 @@ HOSTED_MENDER_PASSWORD=<yoursecurepassword>
 !!! If you signed up using your Google or GitHub login, use the email address linked to that account and enter `x` as the password.
 
 If you are running a Debian-based GNU/Linux distribution on your device and you
-want to install the `mender-binary-delta` Update Module directly there, you can
-download and install the respective `.deb` package with the instructions in the
-[Debian package download and
-installation](#debian-package-download-and-installation) section further
-below. Otherwise, follow the instructions right below.
+want to install the `mender-binary-delta` Update Module directly there, or if
+you are converting a Debian-based image and you need to install the
+`mender-binary-delta` Update Module into the image, you can download and install
+the respective `.deb` package with the instructions in the [Debian package
+download and installation](#debian-package-download-and-installation) section
+further below. Otherwise, follow the instructions right below.
 
 ### Release archive download
 
@@ -1837,11 +1838,12 @@ sudo apt install -y --fix-broken ./mender-binary-delta*.deb
 ## mender-delta-docker-compose
 
 If you are running a Debian-based GNU/Linux distribution on your device and you
-want to install the `delta-docker-compose` Update Module directly there, you can
-download and install the respective `.deb` package with the instructions in the
-[Debian package download and
-installation](#debian-package-download-and-installation-1) section further
-below. Otherwise, follow the instructions right below.
+want to install the `delta-docker-compose` Update Module directly there, or if
+you are converting a Debian-based image and you need to install the
+`delta-docker-compose` Update Module into the image, you can download and
+install the respective `.deb` package with the instructions in the [Debian
+package download and installation](#debian-package-download-and-installation-1)
+section further below. Otherwise, follow the instructions right below.
 
 ### Release archive download
 
