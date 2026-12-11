@@ -144,6 +144,19 @@ Install the Mender Client.
 
 The version of the Mender Client to include in the update.
 
+####  `MENDER_CLIENT_VERSION_INVENTORY_SCRIPT_INSTALL`
+
+> Value: y(default)/auto
+
+If set to "auto" then it is not explicitly installed; Mender client 5.1.0 or later
+recommends this package and hence it will be implicitly installed if no other
+incompatible software is selected.
+
+If set to "y" it is explicitly installed; any incompatibility with other package will
+then result in an error.
+
+Setting it to "n" has no effect.
+
 
 #### `MENDER_ADDON_CONNECT_INSTALL`
 
