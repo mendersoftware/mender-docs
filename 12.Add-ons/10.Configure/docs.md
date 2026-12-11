@@ -35,3 +35,15 @@ There are no special device requirements for using Mender Configure, but editing
 from the UI is not supported if the device is using **signed Artifacts**. It is still possible to
 see reported configuration the UI. Configure Artifacts can be
 deployed with a manually signed Artifact, by following the regular Artifact deployment flow.
+
+## Limits
+
+The Mender Server accepts a device configuration with:
+
+* at most 100 keys
+* keys and values of at most 4096 characters each; keys cannot be empty
+* string values only
+
+The same limits apply to the configuration a device reports back. If a reported configuration exceeds
+them, the server rejects it and the UI keeps showing the previously reported configuration. This can
+happen if you deploy a manually created Configure Artifact that is larger than the limits allow.
