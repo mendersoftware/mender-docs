@@ -75,3 +75,5 @@ At this point, users can log in to Mender by opening the Start URL in their brow
 Please note that IdP initiated SSO isn't supported.
 
 JWT tokens issued to SSO users authenticating to Mender through the SAML 2.0 federated login are valid for 24 hours only. The reason for this limitation is that Mender cannot check whether the user is still active and authorized when verifying the token on subsequent API calls. Therefore, after 24 hours, the user will have to authenticate again to renew the JWT token. However, if the session in the Identity Provider is still valid, this won't trigger a new password or token request, and the IdP will seamlessly redirect the user back to the Mender UI.
+
+SSO users don't have a Mender password, so they can't use email and password authentication for API calls or for downloading paid components. Use a [Personal Access Token](../01.Using-the-apis/docs.md#personal-access-tokens) instead. See [Credentials for paid components](../../13.Downloads/02.Device-components/docs.md#credentials-for-paid-components) for downloads.

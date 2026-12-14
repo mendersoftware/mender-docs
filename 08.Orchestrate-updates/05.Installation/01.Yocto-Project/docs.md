@@ -25,6 +25,8 @@ the links below.
 
 ### Download
 
+!!! On hosted Mender, if you log in with Single Sign-On or a Google, GitHub, or Microsoft account, use a Personal Access Token instead of the email and password. See [Credentials for paid components](../../../13.Downloads/02.Device-components/docs.md#credentials-for-paid-components).
+
 [ui-tabs position="top-left" active="0" theme="lite" ]
 [ui-tab title="hosted"]
 Set your credentials:

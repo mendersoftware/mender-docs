@@ -281,6 +281,53 @@ sudo apt-get install mender-configure
 ```
 
 
+## Credentials for paid components
+
+Monitor, Orchestrator, Gateway, and Binary Delta are paid components. You need to
+authenticate to download them from `downloads.customer.mender.io`.
+
+On hosted Mender, the download examples on this page use the email and password
+you log in to hosted Mender with.
+
+If you log in with Single Sign-On ([SAML](../../11.Server-integration/08.SAML-Federated-Authentication/docs.md)
+or [OpenID Connect](../../11.Server-integration/09.OIDC-Federated-Authentication/docs.md)),
+or with a Google, GitHub, or Microsoft account, your user doesn't have a Mender password.
+Use a [Personal Access Token](../../11.Server-integration/01.Using-the-apis/docs.md#personal-access-tokens)
+instead. A Personal Access Token is also the better choice for CI/CD pipelines.
+Create one in the hosted Mender UI under **My profile** > **Personal Access Tokens**.
+
+Pass the token in an `Authorization` header instead of the email and password:
+
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_PAT=<your-personal-access-token>
+```
+
+<!--AUTOMATION: ignore -->
+```bash
+# curl
+curl --fail -H "Authorization: Bearer $MENDER_PAT" -O <download-url>
+# wget
+wget --header "Authorization: Bearer $MENDER_PAT" <download-url>
+```
+
+!!! You can't use a Personal Access Token as the password in `--user`/`--password`
+!!! or `-u`. The download server only accepts it in the `Authorization` header.
+
+You can also use your session token in the same header. Copy it in the hosted
+Mender UI under **My profile** > **Session token**. A session token expires with
+your login session, so use a Personal Access Token for scripts and CI/CD.
+
+<!--AUTOMATION: ignore -->
+```bash
+MENDER_JWT=<your-session-token>
+curl --fail -H "Authorization: Bearer $MENDER_JWT" -O <download-url>
+```
+
+On-premise Mender Enterprise users download paid components with the
+credentials Northern.tech provided to them.
+
+
 ## Monitor
 
 !!! Note: The Mender Monitor add-on package is required. See the [Mender features page](https://mender.io/product/features?target=_blank) for an overview of all Mender plans and features.
@@ -1354,7 +1401,7 @@ If you are using *hosted Mender*, set the following variables with your credenti
 HOSTED_MENDER_EMAIL=<your.email@example.com>
 HOSTED_MENDER_PASSWORD=<yoursecurepassword>
 ```
-!!! If you signed up using your Google or GitHub login, use the email address linked to that account and enter `x` as the password.
+!!! If you log in with Single Sign-On or a Google, GitHub, or Microsoft account, use a Personal Access Token instead. See [Credentials for paid components](#credentials-for-paid-components).
 
 Now, download the `mender-binary-delta` archive with the following command:
 
@@ -1431,7 +1478,7 @@ Set the following variables with your credentials:
 HOSTED_MENDER_EMAIL=<your.email@example.com>
 HOSTED_MENDER_PASSWORD=<yoursecurepassword>
 ```
-!!! If you signed up using your Google or GitHub login, use the email address linked to that account and enter `x` as the password.
+!!! If you log in with Single Sign-On or a Google, GitHub, or Microsoft account, use a Personal Access Token instead. See [Credentials for paid components](#credentials-for-paid-components).
 
 Now, download the archive with the following command:
 
