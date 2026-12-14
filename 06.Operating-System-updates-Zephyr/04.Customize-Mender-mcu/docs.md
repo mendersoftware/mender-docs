@@ -15,17 +15,47 @@ By default, the Mender MCU client is configured to communicate with **hosted Men
 
 ## Certificates and TLS
 
-All communication with the Mender server is done over HTTPS. The Mender MCU client uses Zephyr’s TLS API provided by MbedTLS for secure connections. This means the device needs to trust the server’s certificate:
+All communication with the Mender server and the Artifact storage is done over HTTPS. The Mender MCU client uses Zephyr's TLS API provided by Mbed TLS, and verifies the server certificates against the CA certificates you compile into the firmware. A microcontroller has no operating system Root CA store, so **you are responsible for the CA certificates on your devices and for keeping them up to date.**
 
-* If connecting to hosted Mender or a server with a certificate signed by a public CA, you should ensure the relevant **CA certificate** is present on the device. You can bundle the necessary CA cert (for hosted Mender US instance, the DigiCert Global Root CA is needed, as hosted Mender uses AWS CloudFront which is signed by DigiCert) into your firmware.
-* If connecting to a server with a self-signed certificate, which is common for on-premise testing, you **must** provision that self-signed CA or cert on the device.
+!! If a device cannot verify the server certificate, it cannot connect to the Mender server and cannot receive the update that would fix its CA certificates. Recovering such a device may require flashing it with physical access, unless it has another way to receive updates.
 
-The Zephyr way to handle this is by using `tls_credentials_add()` to add the certificate to the TLS stack. Typically, you would:
-* Include the PEM or DER formatted CA certificate in your project (for example, as a file that gets compiled into a C array). The integration example shows using CMake’s `generate_inc_file_for_target` to format a certificate file into a C array and embed it into the build​.
-* At startup before the client connects, call `tls_credentials_add(TAG, TLS_CREDENTIAL_CA_CERTIFICATE, cert_data, cert_size)`, where TAG is an integer identifier. The Mender client by default looks for two possible tags: a primary and optionally a secondary CA certificate tag. These tags are configured via `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_PRIMARY` and `*_SECONDARY` in `Kconfig`.
+### Which CA certificates to trust
 
+* **Hosted Mender:** trust the **Root CA** and the **Fallback Root CA** of your hosted Mender server, and the Root CAs of the Artifact storage, as listed in [Root CAs used in hosted Mender](../../02.Overview/17.Requirements/docs.md#root-cas-used-in-hosted-mender). Public certificate authorities change their chains without notice, and hosted Mender switches to the Fallback Root CA if the primary one becomes unavailable.
+* **On-premise server with a public certificate:** trust the Root CA of your certificate and at least one fallback Root CA you can switch to.
+* **On-premise server with a self-signed certificate:** you **must** provision that self-signed CA or certificate on the device.
 
-The reference project uses two certificate slots, primary and secondary, to allow for cases where the Mender server might host the artifact download on a different domain (e.g., S3 storage) with a different certificate​. Make sure to enable Zephyr’s TLS support (`CONFIG_NET_SOCKETS_SOCKOPT_TLS=y`) and all required Mbed TLS options. You can check the integration’s `prj.conf` as an example. It sets a number of `CONFIG_MBEDTLS_*` options to ensure ECDSA, RSA, and required ciphers are enabled for TLS​.
+Do not trust intermediate certificates, only root certificates. Intermediates change much more often than roots.
+
+### Adding the CA certificates
+
+Use `tls_credential_add()` to add the CA certificates to the TLS stack before the client connects:
+
+```c
+tls_credential_add(TAG, TLS_CREDENTIAL_CA_CERTIFICATE, cert_data, cert_size);
+```
+
+The Mender MCU client uses up to three tags:
+
+* `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_PRIMARY`: always enabled, meant for the Mender server.
+* `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_SECONDARY`: enabled with `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_SECONDARY_ENABLED`, meant for the Artifact storage, which is on a different domain.
+* `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_TERTIARY`: enabled with `CONFIG_MENDER_NET_CA_CERTIFICATE_TAG_TERTIARY_ENABLED`, for example for a secondary server URL.
+
+On every connection, to the Mender server or to the Artifact storage, the client loads the CA certificates of all enabled tags into a single list of trusted certificates. A CA certificate in any enabled tag is trusted for every host, and every enabled tag must hold a credential, or the connection fails. Do not add the same CA certificate to more than one tag, as each copy uses Mbed TLS heap.
+
+Each tag holds one credential. To trust more than one CA certificate under the same tag, for example the Root CA and the Fallback Root CA, concatenate the certificates into a single PEM bundle. A PEM credential must be NUL-terminated and `cert_size` must include the terminating NUL. A DER credential holds a single certificate.
+
+The [integration example](https://github.com/mendersoftware/mender-mcu-integration?target=_blank) embeds the certificates with CMake's `generate_inc_file_for_target`, which turns a certificate file into a C array.
+
+### Mbed TLS memory
+
+Enable Zephyr's TLS support (`CONFIG_NET_SOCKETS_SOCKOPT_TLS=y`), RSA and ECDSA with the NIST P-256 and P-384 curves, and the SHA-256 and SHA-384 hashes, so the device can verify every chain listed in the Requirements page. The integration's `prj.conf` is an example.
+
+Mbed TLS allocates the TLS record buffers, the server certificate chain and the trusted CA certificates from its own heap (`CONFIG_MBEDTLS_HEAP_SIZE`) on every connection. If the heap is too small, certificate verification fails with `-0x2700` (`MBEDTLS_ERR_X509_CERT_VERIFY_FAILED`) and the flag `MBEDTLS_X509_BADCERT_NOT_TRUSTED`, the same error as an untrusted certificate.
+
+* Use at least 48 KB (`CONFIG_MBEDTLS_HEAP_SIZE=49152`) for hosted Mender with the Root CA, the Fallback Root CA and the Artifact storage Root CA. We recommend 56 KB (`CONFIG_MBEDTLS_HEAP_SIZE=57344`), which leaves room for additional CA certificates when a certificate authority changes its chain.
+* Each additional trusted CA certificate needs about 2 KB more heap.
+* Test the TLS connection to the Mender server and to the Artifact storage on your hardware before shipping, with the smallest heap you plan to use.
 
 ## Polling intervals
 

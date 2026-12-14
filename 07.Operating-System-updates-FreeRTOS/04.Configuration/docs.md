@@ -22,3 +22,11 @@ The Mender MCU component makes Kconfig options available under **Component confi
 ## Certificates and TLS
 
 The client verifies the server certificate with ESP-IDF's [certificate bundle](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_crt_bundle.html?target=_blank), which works with hosted Mender. For a server with a self-signed certificate, add its CA certificate with `CONFIG_MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE=y` and `CONFIG_MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE_PATH`.
+
+The certificate bundle is compiled into the firmware, so **you are responsible for keeping it up to date** through firmware updates. For hosted Mender:
+
+* Use the full bundle (`CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y`) so it includes the Root CA and the Fallback Root CA listed in [Root CAs used in hosted Mender](../../02.Overview/17.Requirements/docs.md#root-cas-used-in-hosted-mender), and the Root CAs of the Artifact storage.
+* Enable `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y`. Some chains, such as the Artifact storage chain to GTS Root R4, end with a cross-signed root certificate, and the bundle does not verify them without this option.
+* Test the TLS connection to the Mender server and to the Artifact storage on your hardware before shipping.
+
+!! If a device cannot verify the server certificate, it cannot connect to the Mender server and cannot receive the update that would fix its certificate bundle. Recovering such a device may require flashing it with physical access, unless it has another way to receive updates.
