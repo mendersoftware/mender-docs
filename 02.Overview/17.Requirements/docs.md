@@ -100,28 +100,40 @@ A minimum policy set to use an Amazon S3 bucket to store Mender Artifacts is:
 The following are the Root Certificate Authorities (CAs) that currently trust
 the certificates of hosted Mender servers:
 
+!!! The Fallback Root CA is the root hosted Mender switches to if the primary
+!!! certificate authority becomes unavailable. Devices that do not use the
+!!! operating system's Root CA store, such as microcontrollers, must trust the
+!!! Root CA and the Fallback Root CA of the hosted Mender server, and the Root
+!!! CAs of the Artifact storage they download from. The storage provider, not
+!!! Mender, chooses the Artifact storage certificate and can change its Root CA
+!!! at renewal.
+
 [ui-tabs position="top-left" active="0" theme="default" ]
 [ui-tab title="Hosted Mender US"]
 
 **Hosted Mender access**: Devices, APIs and browser access
 * `https://hosted.mender.io`
-  * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-  * Not Before: `May 25 12:00:00 2015 GMT`
-  * Not After: `Dec 31 01:00:00 2037 GMT`
+    * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
+        * Not Before: `May 25 12:00:00 2015 GMT`
+        * Not After: `Dec 31 01:00:00 2037 GMT`
+    * Fallback Root CA: ISRG Root X2 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx2.pem) - [DER](isrgrootx2.der) - [sha256](isrgrootx2.sha256)
+        * Not Before: `Sep 04 00:00:00 2020 GMT`
+        * Not After: `Sep 17 16:00:00 2040 GMT`
 
 **Artifact storage access**: Devices, APIs and browser access
 * `https://s3.amazonaws.com/hosted-mender-artifacts`
-  * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-  * Not Before: `May 25 12:00:00 2015 GMT`
-  * Not After: `Dec 31 01:00:00 2037 GMT`
+    * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
+        * Not Before: `May 25 12:00:00 2015 GMT`
+        * Not After: `Dec 31 01:00:00 2037 GMT`
 * `https://hosted-mender-artifacts.s3.amazonaws.com`
-  * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-  * Not Before: `May 25 12:00:00 2015 GMT`
-  * Not After: `Dec 31 01:00:00 2037 GMT`
+    * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
+        * Not Before: `May 25 12:00:00 2015 GMT`
+        * Not After: `Dec 31 01:00:00 2037 GMT`
 * `https://c271964d41749feb10da762816c952ee.r2.cloudflarestorage.com`
-  * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
-  * Not Before: `Jun 22 00:00:00 2016 GMT`
-  * Not After: `Jun 22 23:59:59 2036 GMT`
+    * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
+        * Not Before: `Jun 22 00:00:00 2016 GMT`
+        * Not After: `Jun 22 23:59:59 2036 GMT`
+        * May change by January 15, 2027, see the warning below.
 
 
 [/ui-tab]
@@ -129,25 +141,24 @@ the certificates of hosted Mender servers:
 
 **Hosted Mender access**: Devices, APIs and browser access
 * `https://eu.hosted.mender.io`
-  * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
-  * Not Before: `Jun 22 00:00:00 2016 GMT`
-  * Not After: `Jun 22 23:59:59 2036 GMT`
-* `https://*.eu.hosted.mender.io`
-  * Root CA: ISRG Root X1 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx1.pem) - [DER](isrgrootx1.der) - [sha256](isrgrootx1.sha256)
-  * Not Before: `Jun 04 00:00:00 2015 GMT`
-  * Not After : `Jun 04 23:59:59 2035 GMT`
+    * Root CA: ISRG Root X1 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx1.pem) - [DER](isrgrootx1.der) - [sha256](isrgrootx1.sha256)
+        * Not Before: `Jun 04 00:00:00 2015 GMT`
+        * Not After: `Jun 04 23:59:59 2035 GMT`
+    * Fallback Root CA: ISRG Root X2 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx2.pem) - [DER](isrgrootx2.der) - [sha256](isrgrootx2.sha256)
+        * Not Before: `Sep 04 00:00:00 2020 GMT`
+        * Not After: `Sep 17 16:00:00 2040 GMT`
 
 
 **Artifact storage access**: Devices, APIs and browser access
 * `https://mender.blob.core.windows.net/artifacts`
-  * Root CA: DigiCert Global Root G2 - [provider's information](https://www.digicert.com/kb/digicert-root-certificates.htm) - [PEM](DigiCertGlobalRootG2.crt.pem) - [DER](DigiCertGlobalRootG2.crt) - [sha256](DigiCertGlobalRootG2.sha256)
-  * Not Before: `Aug 01 00:00:00 2013 GMT`
-  * Not After : `Jan 15 23:59:59 2038 GMT`
-
+    * Root CA: DigiCert Global Root G2 - [provider's information](https://www.digicert.com/kb/digicert-root-certificates.htm) - [PEM](DigiCertGlobalRootG2.crt.pem) - [DER](DigiCertGlobalRootG2.crt) - [sha256](DigiCertGlobalRootG2.sha256)
+        * Not Before: `Aug 01 00:00:00 2013 GMT`
+        * Not After: `Jan 15 23:59:59 2038 GMT`
 * `https://c271964d41749feb10da762816c952ee.r2.cloudflarestorage.com`
-  * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
-  * Not Before: `Jun 22 00:00:00 2016 GMT`
-  * Not After: `Jun 22 23:59:59 2036 GMT`
+    * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
+        * Not Before: `Jun 22 00:00:00 2016 GMT`
+        * Not After: `Jun 22 23:59:59 2036 GMT`
+        * May change by January 15, 2027, see the warning below.
 
 [/ui-tab]
 [/ui-tabs]
@@ -155,6 +166,13 @@ the certificates of hosted Mender servers:
 ! Warning: The CA Chains are subject to change from the provider without notice
 ! for security reasons (renewal, revokation). Please ensure that your devices
 ! are able to update their Root CA store.  
+
+! Warning: Cloudflare will reissue certificates that have a P-256 CA key in
+! their chain by January 15, 2027. This includes the current Cloudflare R2
+! certificate, and the new one may chain to a different root CA, which
+! Cloudflare has not announced yet. We will update this page when the new root
+! CA is known. Devices that trust only GTS Root R4 for artifact downloads may
+! fail at that point.
 
 !! We don't recommend pinning the Root CA in your devices.  
 
@@ -186,17 +204,17 @@ TLS 1.2 or later and at least one of the cipher suites listed below.
 
 **Hosted Mender access**: `https://eu.hosted.mender.io`
 
-* Server certificate key: ECDSA P-256
+* Server certificate key: RSA 2048 bit
 * TLS 1.3 cipher suites:
   * `TLS_AES_128_GCM_SHA256`
   * `TLS_AES_256_GCM_SHA384`
   * `TLS_CHACHA20_POLY1305_SHA256`
 * TLS 1.2 cipher suites:
-  * `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256`
-  * `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
-  * `TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256`
-  * `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA`
-  * `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA`
+  * `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+  * `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+  * `TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256`
+  * `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA`
+  * `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA`
 * Key exchange groups: `x25519`, `secp256r1`, `secp384r1`, `secp521r1`
 
 [/ui-tab]
