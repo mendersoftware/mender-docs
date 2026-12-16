@@ -114,8 +114,8 @@ the certificates of hosted Mender servers:
 **Hosted Mender access**: Devices, APIs and browser access
 * `https://hosted.mender.io`
     * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-        * Not Before: `May 25 12:00:00 2015 GMT`
-        * Not After: `Dec 31 01:00:00 2037 GMT`
+        * Not Before: `May 26 00:00:00 2015 GMT`
+        * Not After: `Jan 17 00:00:00 2038 GMT`
     * Fallback Root CA: ISRG Root X2 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx2.pem) - [DER](isrgrootx2.der) - [sha256](isrgrootx2.sha256)
         * Not Before: `Sep 04 00:00:00 2020 GMT`
         * Not After: `Sep 17 16:00:00 2040 GMT`
@@ -123,16 +123,16 @@ the certificates of hosted Mender servers:
 **Artifact storage access**: Devices, APIs and browser access
 * `https://s3.amazonaws.com/hosted-mender-artifacts`
     * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-        * Not Before: `May 25 12:00:00 2015 GMT`
-        * Not After: `Dec 31 01:00:00 2037 GMT`
+        * Not Before: `May 26 00:00:00 2015 GMT`
+        * Not After: `Jan 17 00:00:00 2038 GMT`
 * `https://hosted-mender-artifacts.s3.amazonaws.com`
     * Root CA: Amazon Root CA 1 - [provider's information](https://www.amazontrust.com/repository/) - [PEM](AmazonRootCA1.pem) - [DER](AmazonRootCA1.cer) - [sha256](AmazonRootCA1.sha256)
-        * Not Before: `May 25 12:00:00 2015 GMT`
-        * Not After: `Dec 31 01:00:00 2037 GMT`
+        * Not Before: `May 26 00:00:00 2015 GMT`
+        * Not After: `Jan 17 00:00:00 2038 GMT`
 * `https://c271964d41749feb10da762816c952ee.r2.cloudflarestorage.com`
     * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
         * Not Before: `Jun 22 00:00:00 2016 GMT`
-        * Not After: `Jun 22 23:59:59 2036 GMT`
+        * Not After: `Jun 22 00:00:00 2036 GMT`
         * May change by January 15, 2027, see the warning below.
 
 
@@ -142,8 +142,8 @@ the certificates of hosted Mender servers:
 **Hosted Mender access**: Devices, APIs and browser access
 * `https://eu.hosted.mender.io`
     * Root CA: ISRG Root X1 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx1.pem) - [DER](isrgrootx1.der) - [sha256](isrgrootx1.sha256)
-        * Not Before: `Jun 04 00:00:00 2015 GMT`
-        * Not After: `Jun 04 23:59:59 2035 GMT`
+        * Not Before: `Jun 04 11:04:38 2015 GMT`
+        * Not After: `Jun 04 11:04:38 2035 GMT`
     * Fallback Root CA: ISRG Root X2 - [provider's information](https://letsencrypt.org/certificates/) - [PEM](isrgrootx2.pem) - [DER](isrgrootx2.der) - [sha256](isrgrootx2.sha256)
         * Not Before: `Sep 04 00:00:00 2020 GMT`
         * Not After: `Sep 17 16:00:00 2040 GMT`
@@ -152,12 +152,12 @@ the certificates of hosted Mender servers:
 **Artifact storage access**: Devices, APIs and browser access
 * `https://mender.blob.core.windows.net/artifacts`
     * Root CA: DigiCert Global Root G2 - [provider's information](https://www.digicert.com/kb/digicert-root-certificates.htm) - [PEM](DigiCertGlobalRootG2.crt.pem) - [DER](DigiCertGlobalRootG2.crt) - [sha256](DigiCertGlobalRootG2.sha256)
-        * Not Before: `Aug 01 00:00:00 2013 GMT`
-        * Not After: `Jan 15 23:59:59 2038 GMT`
+        * Not Before: `Aug 01 12:00:00 2013 GMT`
+        * Not After: `Jan 15 12:00:00 2038 GMT`
 * `https://c271964d41749feb10da762816c952ee.r2.cloudflarestorage.com`
     * Root CA: GTS Root R4 - [provider's information](https://pki.goog/repository/) - [PEM](r4.pem) - [DER](r4.crt) - [sha256](r4.sha256)
         * Not Before: `Jun 22 00:00:00 2016 GMT`
-        * Not After: `Jun 22 23:59:59 2036 GMT`
+        * Not After: `Jun 22 00:00:00 2036 GMT`
         * May change by January 15, 2027, see the warning below.
 
 [/ui-tab]
