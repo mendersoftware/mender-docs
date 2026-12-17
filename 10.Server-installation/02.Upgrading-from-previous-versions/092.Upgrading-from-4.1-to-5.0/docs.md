@@ -65,12 +65,15 @@ No other change to the values file is required.
 
 ### Removed configuration
 The following environment variables are removed. Remove them from
-`customEnvs` or `env` in your values file, if you set them.
+`customEnvs` or `env` in your values file, if you set them. The Mender Server
+ignores the removed variables, so leftover ones don't prevent it from starting.
 
 [ui-tabs position="top-left" active="0" theme="default" ]
 [ui-tab title="Open Source"]
 * `DEVICEAUTH_ENABLE_REPORTING` and `DEPLOYMENTS_REPORTING_ADDR`: the
   `reporting` service is removed.
+* `DEPLOYMENTS_MIDDLEWARE`: the `deployments` service always runs in production
+  mode.
 
 The `deviceauth` command `propagate-reporting` is removed. Remove any custom
 CronJob that runs it.
@@ -79,11 +82,27 @@ CronJob that runs it.
 * `DEVICEAUTH_ENABLE_TIERS`: device tiers are always enabled.
 * `DEVICEAUTH_ENABLE_REPORTING`, `DEVICEMONITOR_ENABLE_REPORTING` and
   `DEPLOYMENTS_REPORTING_ADDR`: the `reporting` service is removed.
+* `DEPLOYMENTS_MIDDLEWARE`: the `deployments` service always runs in production
+  mode.
 
 The `deviceauth` commands `propagate-reporting` and `check-device-limits` are
 removed. Remove any custom CronJob that runs them.
 [/ui-tab]
 [/ui-tabs]
+
+### Workflows: allowed binaries
+The `workflows` workers run only the binaries listed in the
+`WORKFLOWS_ALLOWED_BINARIES` setting, by default `/usr/bin/workflows`. A
+workflow task of the `cli` type that runs another binary fails. If you use
+custom workflows with such tasks, list all the binaries they run, with their
+full paths, separated by spaces:
+
+```yaml
+workflows:
+  customEnvs:
+    - name: WORKFLOWS_ALLOWED_BINARIES
+      value: "/usr/bin/workflows /path/to/your/binary"
+```
 
 ### Device provisioning events
 The `deviceauth` service triggers the device provisioning in the integrations,
@@ -106,7 +125,9 @@ the tenant, instead of the standard device limit. Existing tenants have no such
 limits, and a missing limit is treated as 0: such devices can't be accepted,
 and the ones already accepted lose access to the server after the upgrade.
 
-Before the upgrade, set the limits for all the tenants:
+Before the upgrade, set the limits for all the tenants. The commands below
+assume that the Helm release is named `mender`; otherwise, adjust the service
+names `mender-tenantadm` and `mender-device-auth`:
 
 ```bash
 export MENDER_MICRO_DEVICE_LIMIT=10
@@ -184,9 +205,23 @@ TENANT_ID=$(kubectl exec $TENANTADM_POD -- tenantadm create-org --name demo --us
   --device-limit -1 --micro-device-limit 10 --system-device-limit 10)
 ```
 
+### Device limit 0 means no devices (Enterprise)
+The value `-1` is now the only way to express no limit. A device limit of `0`,
+which meant no limit for the standard devices in 4.1, now means that no device
+can be accepted. The database migration updates the limits of the existing
+tenants, but not your configuration and scripts. Replace `0` with `-1` in:
+
+* the default device limits of the `tenantadm` service, if you set them:
+  `default_device_limits` in the configuration file, or the deprecated
+  `TENANTADM_DEVICE_LIMIT_*_DEFAULT` environment variables, which still
+  override `default_device_limits`;
+* the `--device-limit` option of `tenantadm create-org` in your scripts.
+
+Otherwise, the new organizations can't accept any device.
+
 ### Email address verification (Enterprise)
-Users must verify their email address before they can create other users or
-change the email address of other users; otherwise the Mender Server answers
+Users must verify their email address before they can create other users;
+otherwise the Mender Server answers
 `403 email verification is required`. Users can still log in. The users created
 with Mender Server 4.1, and the administrators created with
 `tenantadm create-org`, are not verified.
@@ -212,22 +247,45 @@ useradm:
 ```
 
 ! With this setting, the Mender Server doesn't check that users own their email
-! address. Use it only if you control who can create users.
+! address, nor that the domain of the address exists (see
+! [Email address validation](#email-address-validation)). Use it only if you
+! control who can create users.
 
-### Email address validation (Enterprise)
+### Changing the email address of other users (Enterprise)
+Users can no longer change the email address of other users, from the UI or
+with the API: a `PUT /api/management/v1/useradm/users/{id}` request that changes
+the `email` of another user fails with `422 updating user email addresses is
+not permitted`. Update your scripts if they do it. Each user changes their own
+email address from their profile, and confirms the change from the new address.
+
+### Email address validation
 The Mender Server now checks that the domain of a user email address exists in
-DNS. The `useradm` Pods must be able to resolve the domain, for example the
-`mender.io` in `admin@mender.io`. Creating a user with a domain that doesn't
-resolve, or from a cluster without DNS access to the Internet, fails with
-`email: must be a valid email address.` (or `User is invalid` from the
-`tenantadm create-org` command). Existing users are not affected.
-`USERADM_INSECURE_DISABLE_EMAIL_VERIFICATION` doesn't disable this check.
+DNS. The `useradm` Pods (and the `tenantadm` Pods for Enterprise) must be able
+to resolve the domain, for example the `mender.io` in `admin@mender.io`.
+Creating a user with a domain that doesn't resolve, or from a cluster without
+DNS access to the Internet, fails with `email: must be a valid email address.`
+(or `User is invalid` from the `tenantadm create-org` command). Existing users
+are not affected.
 
-The check passes when the domain has an `MX` or an `A`/`AAAA` record. If you use
-an internal domain, make it resolvable from the cluster: add the record to the
-DNS server the cluster uses, or configure the cluster DNS to resolve it. Refer
-to the documentation of your Kubernetes distribution to customize CoreDNS. For
-example, on K3s:
+If your installation doesn't have DNS access to the Internet, for example in an
+air-gapped environment, disable the check. The `insecure_disable_email_verification`
+setting of `useradm`, described in
+[Email address verification](#email-address-verification-enterprise), also
+disables this check, in Open Source too. On Enterprise, the
+`tenantadm create-org` command has a separate setting:
+
+```yaml
+tenantadm:
+  customEnvs:
+    - name: TENANTADM_INSECURE_DISABLE_EMAIL_DNS_CHECK
+      value: "true"
+```
+
+To keep the check with an internal domain instead, make the domain resolvable
+from the cluster. The check passes when the domain has an `MX` or an `A`/`AAAA`
+record: add the record to the DNS server the cluster uses, or configure the
+cluster DNS to resolve it. Refer to the documentation of your Kubernetes
+distribution to customize CoreDNS. For example, on K3s:
 
 ```bash
 export MENDER_EMAIL_DOMAIN="corp.example.internal"
@@ -257,7 +315,8 @@ The database migrations run automatically, before the new Pods start, in the
 * set the standard device limit `0` to `-1` (no limit);
 * add an index to the devices;
 * Enterprise only: replace the unique index of the device authentication sets,
-  and add indexes to the users.
+  add indexes to the email change requests of the users, and add an index to
+  the audit logs.
 
 The time the migrations take grows with the number of devices.
 
@@ -313,10 +372,22 @@ Enterprise: devices that report the `micro` or `system` tier get `401 Unauthoriz
 Accepting a device fails with `maximum number of accepted devices reached`:
 
 * The limit of the device tier is not set, or it's reached.
+* Enterprise: the organization was created with a device limit of `0`. See
+  [Device limit 0 means no devices](#device-limit-0-means-no-devices-enterprise).
 
 Enterprise: creating a user fails with `403 email verification is required`:
 
 * See [Email address verification](#email-address-verification-enterprise).
+
+Creating a user fails with `email: must be a valid email address.`, or
+`tenantadm create-org` fails with `User is invalid`:
+
+* See [Email address validation](#email-address-validation).
+
+A custom workflow fails, and the `workflows` worker logs an error containing
+`command not allowed`:
+
+* See [Workflows: allowed binaries](#workflows-allowed-binaries).
 
 The `helm upgrade` command times out, and the migration Jobs or the new Pods
 are `Pending` with `Insufficient cpu` or `Insufficient memory`:
