@@ -244,6 +244,8 @@ HOSTED_MENDER_EMAIL=<your.email@example.com>
 HOSTED_MENDER_PASSWORD=<yoursecurepassword>
 ```
 And download it with:
+<!--AUTOMATION: execute=HOSTED_MENDER_EMAIL="$HOSTED_MENDER_IO_USERNAME" -->
+<!--AUTOMATION: execute=HOSTED_MENDER_PASSWORD="$HOSTED_MENDER_IO_PASSWORD" -->
 <!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
 ```bash
 wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_armhf.deb
