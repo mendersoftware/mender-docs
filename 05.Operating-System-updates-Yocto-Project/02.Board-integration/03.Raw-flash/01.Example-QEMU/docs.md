@@ -57,3 +57,14 @@ MACHINE=vexpress-qemu-flash \
 !!! The `QEMU_SYSTEM` environment variable can optionally provide a path to
 !!! `qemu-system-arm` binary used by the script. When empty or not defined, the
 !!! script will call `qemu-system-arm` available in your `$PATH`.
+
+Alternatively, instead of installing QEMU, you can build `qemu-system-arm` with
+BitBake. Run `bitbake qemu-helper-native` and point `QEMU_SYSTEM` to the binary
+in its native sysroot:
+
+```bash
+QEMU_SYSTEM=$(ls -d $PWD/tmp/work/*/qemu-helper-native/*/recipe-sysroot-native/usr/bin/qemu-system-arm | head -1) \
+DISK_IMG=tmp/deploy/images/vexpress-qemu-flash/core-image-minimal-vexpress-qemu-flash.vexpress-nor \
+MACHINE=vexpress-qemu-flash \
+    ../meta-mender/meta-mender-qemu/scripts/mender-qemu
+```
