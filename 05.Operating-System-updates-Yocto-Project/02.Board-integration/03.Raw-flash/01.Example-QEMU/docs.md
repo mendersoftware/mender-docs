@@ -48,12 +48,12 @@ The image can be run by calling a `mender-qemu` helper script provided in
 `meta-mender-qemu` layer:
 
 ```bash
-QEMU_SYSTEM_ARM=$HOME/qemu-install/bin/qemu-system-arm \
+QEMU_SYSTEM=$HOME/qemu-install/bin/qemu-system-arm \
 DISK_IMG=tmp/deploy/images/vexpress-qemu-flash/core-image-minimal-vexpress-qemu-flash.vexpress-nor \
 MACHINE=vexpress-qemu-flash \
     ../meta-mender/meta-mender-qemu/scripts/mender-qemu
 ```
 
-!!! The `QEMU_SYSTEM_ARM` environment variable can optionally provide a path to
+!!! The `QEMU_SYSTEM` environment variable can optionally provide a path to
 !!! `qemu-system-arm` binary used by the script. When empty or not defined, the
 !!! script will call `qemu-system-arm` available in your `$PATH`.
