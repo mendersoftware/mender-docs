@@ -2076,7 +2076,7 @@ MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
 ```
 And download it with:
 
-<!--Automation: ignore -->
+<!--AUTOMATION: ignore -->
 <!--AUTOVERSION: "/mender-delta-docker-compose_%-1"/mender-delta-container-modules "/mender-delta-container-modules/debian/%/"/mender-delta-container-modules -->
 ```bash
 wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-delta-container-modules/debian/1.0.1/mender-delta-docker-compose_1.0.1-1%2Bubuntu%2Bresolute_all.deb
