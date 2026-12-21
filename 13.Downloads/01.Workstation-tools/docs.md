@@ -236,7 +236,7 @@ following steps:
 [ui-tab title="Debian 13"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
+[ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
 ```bash
@@ -246,19 +246,6 @@ HOSTED_MENDER_PASSWORD=<yoursecurepassword>
 And download it with:
 <!--AUTOMATION: execute=HOSTED_MENDER_EMAIL="$HOSTED_MENDER_IO_USERNAME" -->
 <!--AUTOMATION: execute=HOSTED_MENDER_PASSWORD="$HOSTED_MENDER_IO_PASSWORD" -->
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_armhf.deb
-```
-[/ui-tab]
-[ui-tab title="arm64"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-HOSTED_MENDER_EMAIL=<your.email@example.com>
-HOSTED_MENDER_PASSWORD=<yoursecurepassword>
-```
-And download it with:
 <!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
 ```bash
 wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_arm64.deb
@@ -283,19 +270,6 @@ wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDE
 [ui-tab title="Debian 12"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-HOSTED_MENDER_EMAIL=<your.email@example.com>
-HOSTED_MENDER_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -328,19 +302,6 @@ wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDE
 [ui-tab title="Ubuntu 26.04"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-HOSTED_MENDER_EMAIL=<your.email@example.com>
-HOSTED_MENDER_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -373,19 +334,6 @@ wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDE
 [ui-tab title="Ubuntu 24.04"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-HOSTED_MENDER_EMAIL=<your.email@example.com>
-HOSTED_MENDER_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDER_PASSWORD" https://downloads.customer.mender.io/content/hosted/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -425,21 +373,6 @@ wget --auth-no-challenge --user "$HOSTED_MENDER_EMAIL" --password "$HOSTED_MENDE
 [ui-tab title="Debian 13"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-MENDER_ENTERPRISE_USER=<your.user>
-MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-
-<!--AUTOMATION: ignore -->
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Btrixie_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -476,21 +409,6 @@ wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_EN
 [ui-tab title="Debian 12"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-MENDER_ENTERPRISE_USER=<your.user>
-MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-
-<!--AUTOMATION: ignore -->
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bdebian%2Bbookworm_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -527,21 +445,6 @@ wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_EN
 [ui-tab title="Ubuntu 26.04"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-MENDER_ENTERPRISE_USER=<your.user>
-MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-
-<!--AUTOMATION: ignore -->
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bresolute_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
@@ -578,21 +481,6 @@ wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_EN
 [ui-tab title="Ubuntu 24.04"]
 
 [ui-tabs position="top-left" active="0" theme="lite" ]
-[ui-tab title="armhf"]
-Set the following variables with your credentials:
-<!--AUTOMATION: ignore -->
-```bash
-MENDER_ENTERPRISE_USER=<your.user>
-MENDER_ENTERPRISE_PASSWORD=<yoursecurepassword>
-```
-And download it with:
-
-<!--AUTOMATION: ignore -->
-<!--AUTOVERSION: "/mender-binary-delta-generator_%-1"/mender-binary-delta "/mender-binary-delta/debian/%/"/mender-binary-delta -->
-```bash
-wget --auth-no-challenge --user "$MENDER_ENTERPRISE_USER" --password "$MENDER_ENTERPRISE_PASSWORD" https://downloads.customer.mender.io/content/on-prem/mender-binary-delta/debian/1.6.1/mender-binary-delta-generator_1.6.1-1%2Bubuntu%2Bnoble_armhf.deb
-```
-[/ui-tab]
 [ui-tab title="arm64"]
 Set the following variables with your credentials:
 <!--AUTOMATION: ignore -->
