@@ -163,17 +163,17 @@ default:
 For improved security, the `global.image.username` and `global.image.password`
 are deprecated in favor of `default:imagePullSecrets`:
 with this new Helm Chart release, you have to manually create a new Docker
-Registry secret, like this:
+Registry secret as described in
+[Use the registry from Kubernetes](../../../13.Downloads/03.Mender-Enterprise-container-registry/docs.md#use-the-registry-from-kubernetes):
 ```bash
-export MENDER_REGISTRY_USERNAME="replace-with-your-username"
-export MENDER_REGISTRY_PASSWORD="replace-with-your-password"
-export MENDER_REGISTRY_EMAIL="replace-with-your-email"
+export MENDER_REGISTRY="registry.hosted.mender.io"
+export MENDER_REGISTRY_USERNAME="replace-with-your-email"
+export MENDER_REGISTRY_PASSWORD="replace-with-your-personal-access-token"
 
 kubectl create secret docker-registry my-mender-pull-secret \
-  --docker-username=${MENDER_REGISTRY_USERNAME} \
-  --docker-password=${MENDER_REGISTRY_PASSWORD} \
-  --docker-email=${MENDER_REGISTRY_EMAIL} \
-  --docker-server=registry.mender.io
+  --docker-server="${MENDER_REGISTRY}" \
+  --docker-username="${MENDER_REGISTRY_USERNAME}" \
+  --docker-password="${MENDER_REGISTRY_PASSWORD}"
 ```
 and reference it in the `mender-values.yaml` file:
 

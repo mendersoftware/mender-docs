@@ -429,28 +429,34 @@ helm upgrade --install mender mender/mender --wait -f mender-values.yml
 [ui-tab title="Enterprise"]
 
 
-!!!!! The following deployment requires access to the Mender Enterprise
-!!!!! Container Registry. Please email [contact@mender.io](mailto:contact@mender.io) to
+!!!!! The following deployment requires access to the
+!!!!! [Mender Enterprise container registry](../../../13.Downloads/03.Mender-Enterprise-container-registry/docs.md).
+!!!!! Please email [contact@mender.io](mailto:contact@mender.io) to
 !!!!! receive an evaluation account.
 
-Create the Docker registry secret:
+Set the registry host of your hosted Mender region, your email, and a
+[Personal Access Token](../../../13.Downloads/03.Mender-Enterprise-container-registry/docs.md#create-a-personal-access-token),
+then create the Docker registry secret:
 ```bash
-export MENDER_REGISTRY_USERNAME="replace-with-your-username"
-export MENDER_REGISTRY_PASSWORD="replace-with-your-password"
-export MENDER_REGISTRY_EMAIL="replace-with-your-email"
+export MENDER_REGISTRY="registry.hosted.mender.io"
+export MENDER_REGISTRY_USERNAME="replace-with-your-email"
+export MENDER_REGISTRY_PASSWORD="replace-with-your-personal-access-token"
 
 kubectl create secret docker-registry my-mender-pull-secret \
-  --docker-username=${MENDER_REGISTRY_USERNAME} \
-  --docker-password=${MENDER_REGISTRY_PASSWORD} \
-  --docker-email=${MENDER_REGISTRY_EMAIL} \
-  --docker-server=registry.mender.io
+  --docker-server="${MENDER_REGISTRY}" \
+  --docker-username="${MENDER_REGISTRY_USERNAME}" \
+  --docker-password="${MENDER_REGISTRY_PASSWORD}"
 ```
 
-and reference it in the `mender-values.yaml` file:
+For an EU account, set `MENDER_REGISTRY` to `registry.eu.hosted.mender.io`.
+
+Set the registry host and reference the secret in the `mender-values.yml` file:
 
 ```bash
 cat <<-EOF >> mender-values.yml
 default:
+  image:
+    registry: "${MENDER_REGISTRY}"
   imagePullSecrets:
     - name: my-mender-pull-secret
 EOF

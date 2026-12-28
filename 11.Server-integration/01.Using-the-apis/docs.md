@@ -126,6 +126,9 @@ curl -H "Authorization: Bearer $JWT" -X DELETE -k $MENDER_SERVER_URI/api/managem
 
 !!! Personal Access Tokens inherit all the permissions and roles of the user who generated them.
 
+You also use a Personal Access Token to pull images from the
+[Mender Enterprise container registry](../../13.Downloads/03.Mender-Enterprise-container-registry/docs.md).
+
 !! WARNING: Your personal access token (PAT) will be revoked if your
 !! [Mender plan](https://mender.io/product/pricing) or enabled add-ons
 !! change. This is because the token contains information about your current plan,
