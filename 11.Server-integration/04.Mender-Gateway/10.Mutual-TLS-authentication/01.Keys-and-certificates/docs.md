@@ -47,8 +47,10 @@ export UPSTREAM_SERVER_URL=
 # Located under Settings->Organization and billing token once logged in to the Mender UI
 export TENANT_TOKEN=
 
-# Set the docker registry configuration and credentials
-export DOCKER_REGISTRY_URL="registry.mender.io"
+# Set the Mender Enterprise container registry of your Hosted Mender region
+# registry.hosted.mender.io (US) or registry.eu.hosted.mender.io (EU),
+# your email and a Personal Access Token
+export DOCKER_REGISTRY_URL="registry.hosted.mender.io"
 export DOCKER_REGISTRY_USERNAME=
 export DOCKER_REGISTRY_PASSWORD=
 
@@ -89,6 +91,8 @@ If the command fails, resolve DNS, firewall, or certificate trust issues on the 
 ## Access to the Mender Gateway container
 
 You need to have the correct credentials to get the enterprise container.
+See [Mender Enterprise container registry](../../../../13.Downloads/03.Mender-Enterprise-container-registry/docs.md)
+for how to get access and create a Personal Access Token.
 This section shows how to confirm correct credentials in isolation.
 
 !!! Set the [environment variables](#environment-variables) before executing these commands.
